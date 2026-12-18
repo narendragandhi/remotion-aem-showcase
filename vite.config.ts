@@ -4,6 +4,34 @@ import { FileProvenanceStore } from "./src/provenance/fileStore";
 import { PostgresProvenanceStore } from "./src/provenance/postgresStore";
 import { CreateRenderJobInputSchema, RenderJobPatchSchema } from "./src/provenance/provenance";
 import { resolve } from "node:path";
+import type { Connect } from "vite";
+import { defaultResultsFile, QuizResults } from "./src/quiz/resultsApi";
+
+/** Serves /api/quiz from a local DuckDB file, re-grading against the given quiz folder. */
+const quizResultsMiddleware =
+  (results: QuizResults): Connect.NextHandleFunction =>
+  async (req, res, next) => {
+    try {
+      const url = new URL(req.url ?? "/", "http://localhost");
+      const result = await results.handle(req.method ?? "GET", url, async () => {
+        const chunks: Buffer[] = [];
+        let size = 0;
+        for await (const chunk of req) {
+          size += chunk.length;
+          if (size > 64_000) break;
+          chunks.push(Buffer.from(chunk));
+        }
+        return Buffer.concat(chunks);
+      });
+      if (!result) return next();
+      res.statusCode = result.status;
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Cache-Control", "no-store");
+      res.end(JSON.stringify(result.body));
+    } catch (error) {
+      next(error);
+    }
+  };
 
 // Node built-ins and server-only packages to stub in the browser build.
 // These live inside dynamic-import chunks (tokenManager, cache) that are
@@ -114,6 +142,17 @@ export default defineConfig(({ mode }) => {
               );
             }
           });
+        }
+      },
+      {
+        name: "quiz-results-api",
+        configureServer(server) {
+          const results = new QuizResults(defaultResultsFile(), resolve(__dirname, "public/quiz"));
+          server.middlewares.use(quizResultsMiddleware(results));
+        },
+        configurePreviewServer(server) {
+          const results = new QuizResults(defaultResultsFile(), resolve(__dirname, "dist/quiz"));
+          server.middlewares.use(quizResultsMiddleware(results));
         }
       },
       {

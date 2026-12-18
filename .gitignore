@@ -38,3 +38,8 @@ coverage/
 .env.postgres
 
 dist-server/
+
+# Local quiz results (DuckDB)
+data/
+test-results/
+playwright-report/

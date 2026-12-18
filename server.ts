@@ -6,13 +6,15 @@ import { PostgresProvenanceStore } from './src/provenance/postgresStore';
 import { validateAssets } from './scripts/lib/asset-policy.mjs';
 import { randomUUID } from 'node:crypto';
 import { CreateRenderJobInputSchema } from './src/provenance/provenance';
+import { defaultResultsFile, QuizResults } from './src/quiz/resultsApi';
 
 const secret = process.env.PILOT_API_TOKEN;
 if (!secret || secret.length < 32) throw new Error('PILOT_API_TOKEN must contain at least 32 characters');
 if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
 const store = new PostgresProvenanceStore(process.env.DATABASE_URL);
 const root = resolve('dist');
-const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.png': 'image/png' };
+const quizResults = new QuizResults(defaultResultsFile(), resolve(root, 'quiz'));
+const types: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.png': 'image/png', '.mp3': 'audio/mpeg', '.json': 'application/json' };
 const requests = new Map<string, { start: number; count: number }>();
 const server = createServer(async (req, res) => {
   const requestId = randomUUID();
@@ -37,6 +39,22 @@ const server = createServer(async (req, res) => {
       if (++bucket.count > 60) { res.setHeader('Retry-After', '60'); res.writeHead(429).end(); return; }
 
       res.setHeader('Cache-Control', 'no-store');
+      // Quiz results are anonymous and public: learners post attempts without the operator token.
+      if (url.pathname.startsWith('/api/quiz/')) {
+        const result = await quizResults.handle(req.method || 'GET', url, async () => {
+          const chunks: Buffer[] = [];
+          let size = 0;
+          for await (const chunk of req) {
+            size += chunk.length;
+            if (size > 64_000) break;
+            chunks.push(Buffer.from(chunk));
+          }
+          return Buffer.concat(chunks);
+        });
+        res.setHeader('Content-Type', 'application/json');
+        if (!result) { res.writeHead(404).end(JSON.stringify({ error: 'Unknown API route' })); return; }
+        res.writeHead(result.status).end(JSON.stringify(result.body)); return;
+      }
       const token = (req.headers.authorization || '').replace(/^Bearer /, '');
       const a = Buffer.from(token), b = Buffer.from(secret);
       if (a.length !== b.length || !timingSafeEqual(a, b)) { res.writeHead(401).end(); return; }
