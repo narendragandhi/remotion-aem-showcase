@@ -1,0 +1,34 @@
+{
+  "form-data-model": {
+    "question": "Question 1 of 8. An Adaptive Form needs to read from and write to a REST service and a database. What connects the form to those data sources? Option A. A Content Fragment Model. Option B. A Form Data Model. Option C. A Dispatcher filter. Option D. A client library.",
+    "answer": "The correct answer is A Form Data Model. A Form Data Model (FDM) gives connected data sources one schema of entities and services. Forms bind to it to read and write data."
+  },
+  "prefill": {
+    "question": "Question 2 of 8. A returning customer opens a form. Which option fills the bound fields from the connected back end when the form renders? Option A. The Form Data Model Prefill Service. Option B. A Submission PDF template. Option C. A Dispatcher cache rule. Option D. An Experience Fragment variation.",
+    "answer": "The correct answer is The Form Data Model Prefill Service. Select the Form Data Model Prefill Service on the form container. It calls the model's get service to fill the fields bound to that model."
+  },
+  "rule-editor": {
+    "question": "Question 3 of 8. A form author wants to show a panel only when a checkbox is selected, without writing JavaScript. Which tool should they use? Option A. A custom OSGi service. Option B. A workflow launcher. Option C. The rule editor. Option D. A page template policy.",
+    "answer": "The correct answer is The rule editor. The rule editor lets authors add conditions and actions, such as showing or hiding a panel, through a visual interface."
+  },
+  "fragments": {
+    "question": "Question 4 of 8. Several forms collect the same address details. What lets the team build that panel once and reuse it in every form? Option A. A Form Data Model service. Option B. An asset rendition. Option C. A Submission PDF. Option D. An Adaptive Form fragment.",
+    "answer": "The correct answer is An Adaptive Form fragment. An Adaptive Form fragment is a reusable panel or group of fields. The same fragment can even appear more than once, for example as a billing and a mailing address."
+  },
+  "submit-workflow": {
+    "question": "Question 5 of 8. Each submitted application must start an approval process in AEM. Which submit action fits best? Option A. Invoke an AEM Workflow. Option B. Send email. Option C. Submit to REST endpoint. Option D. Redirect to a thank-you page.",
+    "answer": "The correct answer is Invoke an AEM Workflow. The Invoke an AEM Workflow submit action passes the submitted data to an AEM workflow, which can then run review and approval steps."
+  },
+  "submission-pdf": {
+    "question": "Question 6 of 8. After submission, the customer needs a print-friendly PDF of what they entered. What is that PDF now called? Option A. A Content Fragment. Option B. A form fragment. Option C. A Submission PDF. Option D. A rendition.",
+    "answer": "The correct answer is A Submission PDF. A Submission PDF, formerly called a Document of Record, is a print-friendly PDF copy of the submitted form data."
+  },
+  "headless-forms": {
+    "question": "Question 7 of 8. A custom web app wants to render a form that authors maintain in AEM. What does the app request from AEM Forms? Option A. A rendered HTML page. Option B. The form definition as JSON. Option C. A Dispatcher farm file. Option D. A Submission PDF.",
+    "answer": "The correct answer is The form definition as JSON. Headless Adaptive Forms expose the authored form definition as JSON. The app renders fields, panels, and options with its own UI."
+  },
+  "new-projects": {
+    "question": "Question 8 of 8. A team is starting a brand-new forms project. Which approach does Adobe recommend for new projects? Option A. Foundation components. Option B. Static HTML forms. Option C. Core Components on a custom template. Option D. Edge Delivery Services.",
+    "answer": "The correct answer is Edge Delivery Services. Existing Core Components projects can continue as they are. For new projects, Adobe recommends Edge Delivery Services."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "authoring": {
+    "question": "Question 1 of 6. Where do content editors usually make changes before a page goes live? Option A. Publish. Option B. Author. Option C. Dispatcher. Option D. CDN.",
+    "answer": "The correct answer is Author. Editors create and update pages on Author. Publishing makes those changes available to the intended audience."
+  },
+  "content-fragments": {
+    "question": "Question 2 of 6. A web page and a mobile app need to reuse the same headline and summary. What should the team author? Option A. A Dispatcher farm. Option B. An editable page template. Option C. A Content Fragment. Option D. A client library.",
+    "answer": "The correct answer is A Content Fragment. A Content Fragment holds page-independent content that different channels can present in their own layouts."
+  },
+  "content-models": {
+    "question": "Question 3 of 6. What defines the fields and data types available when an editor creates a Content Fragment? Option A. A Content Fragment Model. Option B. An Experience Fragment variation. Option C. A page policy. Option D. A Dispatcher cache rule.",
+    "answer": "The correct answer is A Content Fragment Model. A Content Fragment Model defines the structure and field types for fragments created from that model."
+  },
+  "experience-fragments": {
+    "question": "Question 4 of 6. A campaign banner needs to reuse its text, image, button, and layout across several AEM pages. What fits best? Option A. A Content Fragment Model. Option B. A persisted GraphQL query. Option C. An asset rendition. Option D. An Experience Fragment.",
+    "answer": "The correct answer is An Experience Fragment. An Experience Fragment bundles authored components and their layout into a reusable piece of a page."
+  },
+  "dispatcher": {
+    "question": "Question 5 of 6. Which AEM layer can serve cached pages and filter requests before they reach Publish? Option A. Author. Option B. Dispatcher. Option C. Content Fragment Editor. Option D. Template Editor.",
+    "answer": "The correct answer is Dispatcher. Dispatcher sits in front of Publish, caches eligible responses, and filters incoming requests."
+  },
+  "headless-delivery": {
+    "question": "Question 6 of 6. How can an app request a named AEM GraphQL query over GET so its response can be cached? Option A. Use an Experience Fragment variation. Option B. Send an ad hoc GraphQL POST. Option C. Execute a persisted GraphQL query. Option D. Open the Content Fragment Editor.",
+    "answer": "The correct answer is Execute a persisted GraphQL query. AEM stores the query under a name. Clients can execute it with GET, and the response can be cached at Dispatcher and CDN layers."
+  }
+}

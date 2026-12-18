@@ -1,0 +1,128 @@
+{
+  "title": "Quiz AEM Forms",
+  "description": "Testez vos connaissances sur les Adaptive Forms, l’intégration de données et ce qui se passe quand l’utilisateur clique sur Envoyer. Traduction automatique en attente de relecture.",
+  "subject": "Adobe Experience Manager Forms",
+  "locale": "fr",
+  "questions": [
+    {
+      "id": "form-data-model",
+      "topic": "Intégration de données",
+      "sceneTitle": "Se connecter au back-end",
+      "prompt": "Un Adaptive Form doit lire et écrire dans un service REST et une base de données. Qu’est-ce qui relie le formulaire à ces sources de données ?",
+      "options": [
+        "Un Content Fragment Model",
+        "Un Form Data Model",
+        "Un filtre Dispatcher",
+        "Une bibliothèque cliente"
+      ],
+      "answer": 1,
+      "explanation": "Un Form Data Model (FDM) offre un schéma unique d’entités et de services pour les sources de données connectées. Les formulaires s’y lient pour lire et écrire des données.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/integrate/use-form-data-model/data-integration"
+    },
+    {
+      "id": "prefill",
+      "topic": "Préremplissage",
+      "sceneTitle": "Partir de données connues",
+      "prompt": "Un client déjà connu ouvre un formulaire. Quelle option remplit les champs liés depuis le back-end connecté à l’affichage du formulaire ?",
+      "options": [
+        "Le Form Data Model Prefill Service",
+        "Un modèle de Submission PDF",
+        "Une règle de cache Dispatcher",
+        "Une variante d’Experience Fragment"
+      ],
+      "answer": 0,
+      "explanation": "Sélectionnez le Form Data Model Prefill Service sur le conteneur du formulaire. Il appelle le service de lecture du modèle pour remplir les champs liés à ce modèle.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/creating-adaptive-form-core-components"
+    },
+    {
+      "id": "rule-editor",
+      "topic": "Éditeur de règles",
+      "sceneTitle": "Du comportement sans code",
+      "prompt": "Un auteur veut afficher un panneau uniquement quand une case est cochée, sans écrire de JavaScript. Quel outil doit-il utiliser ?",
+      "options": [
+        "Un service OSGi personnalisé",
+        "Un lanceur de workflow",
+        "L’éditeur de règles",
+        "Une stratégie de modèle de page"
+      ],
+      "answer": 2,
+      "explanation": "L’éditeur de règles permet d’ajouter des conditions et des actions, comme afficher ou masquer un panneau, depuis une interface visuelle.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/rule-editor-core-components/rule-editor-core-components"
+    },
+    {
+      "id": "fragments",
+      "topic": "Fragments de formulaire",
+      "sceneTitle": "Le créer une fois",
+      "prompt": "Plusieurs formulaires recueillent la même adresse. Qu’est-ce qui permet de créer ce panneau une seule fois et de le réutiliser partout ?",
+      "options": [
+        "Un service de Form Data Model",
+        "Un rendu de ressource",
+        "Un Submission PDF",
+        "Un fragment d’Adaptive Form"
+      ],
+      "answer": 3,
+      "explanation": "Un fragment d’Adaptive Form est un panneau ou un groupe de champs réutilisable. Le même fragment peut même apparaître plusieurs fois, par exemple pour l’adresse de facturation et l’adresse postale.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/adaptive-form-fragments-core-components"
+    },
+    {
+      "id": "submit-workflow",
+      "topic": "Actions d’envoi",
+      "sceneTitle": "Acheminer l’envoi",
+      "prompt": "Chaque demande envoyée doit lancer un processus d’approbation dans AEM. Quelle action d’envoi convient le mieux ?",
+      "options": [
+        "Invoke an AEM Workflow",
+        "Send email",
+        "Submit to REST endpoint",
+        "Rediriger vers une page de remerciement"
+      ],
+      "answer": 0,
+      "explanation": "L’action d’envoi Invoke an AEM Workflow transmet les données envoyées à un workflow AEM, qui peut ensuite exécuter des étapes de relecture et d’approbation.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/configure-submit-actions-core-components"
+    },
+    {
+      "id": "submission-pdf",
+      "topic": "Submission PDF",
+      "sceneTitle": "Garder une trace",
+      "prompt": "Après l’envoi, le client a besoin d’un PDF imprimable de ce qu’il a saisi. Comment s’appelle désormais ce PDF ?",
+      "options": [
+        "Un Content Fragment",
+        "Un fragment de formulaire",
+        "Un Submission PDF",
+        "Un rendu"
+      ],
+      "answer": 2,
+      "explanation": "Un Submission PDF, anciennement appelé Document of Record, est une copie PDF imprimable des données envoyées.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/generate-document-of-record-core-components"
+    },
+    {
+      "id": "headless-forms",
+      "topic": "Formulaires headless",
+      "sceneTitle": "N’importe quel front-end",
+      "prompt": "Une application web personnalisée veut afficher un formulaire que les auteurs gèrent dans AEM. Que demande l’application à AEM Forms ?",
+      "options": [
+        "Une page HTML rendue",
+        "La définition du formulaire en JSON",
+        "Un fichier de ferme Dispatcher",
+        "Un Submission PDF"
+      ],
+      "answer": 1,
+      "explanation": "Les Adaptive Forms headless exposent la définition du formulaire en JSON. L’application affiche les champs, panneaux et options avec sa propre interface.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/forms/aem-headless-forms/introduction"
+    },
+    {
+      "id": "new-projects",
+      "topic": "Choisir une plateforme",
+      "sceneTitle": "Le prochain projet",
+      "prompt": "Une équipe démarre un tout nouveau projet de formulaires. Quelle approche Adobe recommande-t-il pour les nouveaux projets ?",
+      "options": [
+        "Les composants Foundation",
+        "Des formulaires HTML statiques",
+        "Les Core Components avec un modèle personnalisé",
+        "Edge Delivery Services"
+      ],
+      "answer": 3,
+      "explanation": "Les projets existants basés sur les Core Components peuvent continuer ainsi. Pour les nouveaux projets, Adobe recommande Edge Delivery Services.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/adaptive-forms/introduction"
+    }
+  ]
+}

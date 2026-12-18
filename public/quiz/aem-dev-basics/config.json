@@ -1,0 +1,93 @@
+{
+  "title": "AEM Developer Basics",
+  "description": "Request flow, HTL, and headless delivery, using every question type: single and multiple choice, true or false, typed answers, a diagram, and code.",
+  "subject": "Adobe Experience Manager as a Cloud Service",
+  "locale": "en",
+  "origin": {
+    "aem": "/content/dam/aem-quiz/aem-dev-basics/quiz",
+    "pulledAt": "2026-12-18T18:31:23.020Z"
+  },
+  "questions": [
+    {
+      "id": "request-path",
+      "topic": "Content delivery",
+      "sceneTitle": "Follow the request",
+      "prompt": "Which layer belongs in the highlighted box, between the CDN and AEM Publish?",
+      "image": {
+        "src": "media/request-path.svg",
+        "alt": "A request path diagram: Visitor, then CDN, then a highlighted empty box, then AEM Publish."
+      },
+      "options": [
+        "AEM Author",
+        "Dispatcher",
+        "Cloud Manager",
+        "A Content Fragment Model"
+      ],
+      "answer": 1,
+      "explanation": "Requests pass through the CDN to Dispatcher, the Apache-based cache and filter in front of AEM Publish.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/content-delivery/disp-overview"
+    },
+    {
+      "id": "persisted-queries",
+      "type": "multiple",
+      "topic": "Headless delivery",
+      "sceneTitle": "Why persist a query?",
+      "prompt": "Which of these are benefits of persisted GraphQL queries?",
+      "options": [
+        "Clients request them with GET",
+        "Responses can be cached by Dispatcher and the CDN",
+        "They let anonymous clients write content",
+        "They replace Content Fragment Models"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Persisted queries are stored on AEM and requested with GET, so Dispatcher and the CDN can cache the response. Ad hoc queries use POST, which is hard to cache.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/graphql-api/persisted-queries"
+    },
+    {
+      "id": "immutable-apps",
+      "type": "true-false",
+      "topic": "Repository",
+      "sceneTitle": "Where code lives",
+      "prompt": "True or false: on AEM as a Cloud Service, you can change /apps at runtime, for example by installing a package through Package Manager.",
+      "answer": false,
+      "explanation": "/apps and /libs are immutable at runtime. Code reaches them only through a Cloud Manager deployment.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/implementing/developing/aem-project-content-package-structure"
+    },
+    {
+      "id": "htl-name",
+      "type": "text",
+      "topic": "Components",
+      "sceneTitle": "Name the language",
+      "prompt": "Which templating language does AEM recommend for component markup? Give its short name.",
+      "answer": [
+        "HTL",
+        "HTML Template Language",
+        "Sightly"
+      ],
+      "explanation": "HTL, the HTML Template Language (formerly Sightly), is AEM's recommended server-side templating language.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-htl/content/overview"
+    },
+    {
+      "id": "data-sly-test",
+      "topic": "HTL",
+      "sceneTitle": "Read the markup",
+      "prompt": "What does data-sly-test do in this HTL?",
+      "code": {
+        "language": "html",
+        "content": "<h2 data-sly-test=\"${properties.title}\">\n  ${properties.title}\n</h2>"
+      },
+      "options": [
+        "Repeats the heading for each title",
+        "Keeps the heading only when the title has a value",
+        "Includes another script",
+        "Escapes the title for HTML"
+      ],
+      "answer": 1,
+      "explanation": "data-sly-test keeps or removes the element depending on whether its expression evaluates to true.",
+      "source": "https://github.com/adobe/htl-spec/blob/master/SPECIFICATION.md"
+    }
+  ]
+}

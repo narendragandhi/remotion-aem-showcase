@@ -188,7 +188,13 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       outDir: "../dist",
-      emptyOutDir: true
+      emptyOutDir: true,
+      rollupOptions: {
+        input: {
+          studio: resolve(__dirname, "web/index.html"),
+          quiz: resolve(__dirname, "web/quiz.html")
+        }
+      }
     },
     server: {
       proxy: {

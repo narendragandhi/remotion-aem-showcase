@@ -1,0 +1,22 @@
+{
+  "request-path": {
+    "question": "Question 1 of 5. Which layer belongs in the highlighted box, between the CDN and AEM Publish? Option A. AEM Author. Option B. Dispatcher. Option C. Cloud Manager. Option D. A Content Fragment Model.",
+    "answer": "The correct answer is Dispatcher. Requests pass through the CDN to Dispatcher, the Apache-based cache and filter in front of AEM Publish."
+  },
+  "persisted-queries": {
+    "question": "Question 2 of 5. Which of these are benefits of persisted GraphQL queries? Choose all that apply. Option A. Clients request them with GET. Option B. Responses can be cached by Dispatcher and the CDN. Option C. They let anonymous clients write content. Option D. They replace Content Fragment Models.",
+    "answer": "The correct answers are Clients request them with GET and Responses can be cached by Dispatcher and the CDN. Persisted queries are stored on AEM and requested with GET, so Dispatcher and the CDN can cache the response. Ad hoc queries use POST, which is hard to cache."
+  },
+  "immutable-apps": {
+    "question": "Question 3 of 5. True or false: on AEM as a Cloud Service, you can change /apps at runtime, for example by installing a package through Package Manager. Option A. True. Option B. False.",
+    "answer": "The correct answer is False. /apps and /libs are immutable at runtime. Code reaches them only through a Cloud Manager deployment."
+  },
+  "htl-name": {
+    "question": "Question 4 of 5. Which templating language does AEM recommend for component markup? Give its short name. Type your answer.",
+    "answer": "The correct answer is HTL. HTL, the HTML Template Language (formerly Sightly), is AEM's recommended server-side templating language."
+  },
+  "data-sly-test": {
+    "question": "Question 5 of 5. What does data-sly-test do in this HTL? Option A. Repeats the heading for each title. Option B. Keeps the heading only when the title has a value. Option C. Includes another script. Option D. Escapes the title for HTML.",
+    "answer": "The correct answer is Keeps the heading only when the title has a value. data-sly-test keeps or removes the element depending on whether its expression evaluates to true."
+  }
+}

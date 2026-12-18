@@ -1,0 +1,122 @@
+{
+  "title": "AEM Forms Quiz",
+  "description": "Test what you know about Adaptive Forms, data integration, and what happens after a user selects Submit.",
+  "subject": "Adobe Experience Manager Forms",
+  "questions": [
+    {
+      "id": "form-data-model",
+      "topic": "Data integration",
+      "sceneTitle": "Connect to the back end",
+      "prompt": "An Adaptive Form needs to read from and write to a REST service and a database. What connects the form to those data sources?",
+      "options": [
+        "A Content Fragment Model",
+        "A Form Data Model",
+        "A Dispatcher filter",
+        "A client library"
+      ],
+      "answer": 1,
+      "explanation": "A Form Data Model (FDM) gives connected data sources one schema of entities and services. Forms bind to it to read and write data.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/integrate/use-form-data-model/data-integration"
+    },
+    {
+      "id": "prefill",
+      "topic": "Prefill",
+      "sceneTitle": "Start with known data",
+      "prompt": "A returning customer opens a form. Which option fills the bound fields from the connected back end when the form renders?",
+      "options": [
+        "The Form Data Model Prefill Service",
+        "A Submission PDF template",
+        "A Dispatcher cache rule",
+        "An Experience Fragment variation"
+      ],
+      "answer": 0,
+      "explanation": "Select the Form Data Model Prefill Service on the form container. It calls the model's get service to fill the fields bound to that model.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/creating-adaptive-form-core-components"
+    },
+    {
+      "id": "rule-editor",
+      "topic": "Rule editor",
+      "sceneTitle": "Add behavior without code",
+      "prompt": "A form author wants to show a panel only when a checkbox is selected, without writing JavaScript. Which tool should they use?",
+      "options": [
+        "A custom OSGi service",
+        "A workflow launcher",
+        "The rule editor",
+        "A page template policy"
+      ],
+      "answer": 2,
+      "explanation": "The rule editor lets authors add conditions and actions, such as showing or hiding a panel, through a visual interface.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/rule-editor-core-components/rule-editor-core-components"
+    },
+    {
+      "id": "fragments",
+      "topic": "Form fragments",
+      "sceneTitle": "Build it once",
+      "prompt": "Several forms collect the same address details. What lets the team build that panel once and reuse it in every form?",
+      "options": [
+        "A Form Data Model service",
+        "An asset rendition",
+        "A Submission PDF",
+        "An Adaptive Form fragment"
+      ],
+      "answer": 3,
+      "explanation": "An Adaptive Form fragment is a reusable panel or group of fields. The same fragment can even appear more than once, for example as a billing and a mailing address.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/adaptive-form-fragments-core-components"
+    },
+    {
+      "id": "submit-workflow",
+      "topic": "Submit actions",
+      "sceneTitle": "Route the submission",
+      "prompt": "Each submitted application must start an approval process in AEM. Which submit action fits best?",
+      "options": [
+        "Invoke an AEM Workflow",
+        "Send email",
+        "Submit to REST endpoint",
+        "Redirect to a thank-you page"
+      ],
+      "answer": 0,
+      "explanation": "The Invoke an AEM Workflow submit action passes the submitted data to an AEM workflow, which can then run review and approval steps.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/configure-submit-actions-core-components"
+    },
+    {
+      "id": "submission-pdf",
+      "topic": "Submission PDF",
+      "sceneTitle": "Keep a record",
+      "prompt": "After submission, the customer needs a print-friendly PDF of what they entered. What is that PDF now called?",
+      "options": ["A Content Fragment", "A form fragment", "A Submission PDF", "A rendition"],
+      "answer": 2,
+      "explanation": "A Submission PDF, formerly called a Document of Record, is a print-friendly PDF copy of the submitted form data.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/adaptive-forms-authoring/authoring-adaptive-forms-core-components/create-an-adaptive-form-on-forms-cs/generate-document-of-record-core-components"
+    },
+    {
+      "id": "headless-forms",
+      "topic": "Headless forms",
+      "sceneTitle": "Any front end",
+      "prompt": "A custom web app wants to render a form that authors maintain in AEM. What does the app request from AEM Forms?",
+      "options": [
+        "A rendered HTML page",
+        "The form definition as JSON",
+        "A Dispatcher farm file",
+        "A Submission PDF"
+      ],
+      "answer": 1,
+      "explanation": "Headless Adaptive Forms expose the authored form definition as JSON. The app renders fields, panels, and options with its own UI.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/forms/aem-headless-forms/introduction"
+    },
+    {
+      "id": "new-projects",
+      "topic": "Choosing a platform",
+      "sceneTitle": "Start the next project",
+      "prompt": "A team is starting a brand-new forms project. Which approach does Adobe recommend for new projects?",
+      "options": [
+        "Foundation components",
+        "Static HTML forms",
+        "Core Components on a custom template",
+        "Edge Delivery Services"
+      ],
+      "answer": 3,
+      "explanation": "Existing Core Components projects can continue as they are. For new projects, Adobe recommends Edge Delivery Services.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-core-components/using/adaptive-forms/introduction"
+    }
+  ]
+}
