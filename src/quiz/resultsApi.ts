@@ -9,7 +9,6 @@
  * stored. The database is opened per request so `npm run quiz:results` can read it while
  * the server runs.
  */
-import { DuckDBInstance } from "@duckdb/node-api";
 import { mkdirSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { dirname, join } from "node:path";
@@ -83,6 +82,8 @@ export class QuizResults {
   ) {
     const next = this.queue.then(async () => {
       mkdirSync(dirname(this.databaseFile), { recursive: true });
+      // Loaded on first use, so static builds (which import vite.config.ts) never need DuckDB's native module.
+      const { DuckDBInstance } = await import("@duckdb/node-api");
       const instance = await DuckDBInstance.create(this.databaseFile);
       const connection = await instance.connect();
       try {
