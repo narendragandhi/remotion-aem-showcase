@@ -94,7 +94,9 @@ export class PostgresProvenanceStore implements ProvenanceStore {
     try {
       await client.query("begin");
       await client.query("select pg_advisory_xact_lock(781246)");
-      const pending = await client.query("select count(*)::int as count from render_jobs where status in ('queued', 'rendering')");
+      const pending = await client.query(
+        "select count(*)::int as count from render_jobs where status in ('queued', 'rendering')"
+      );
       if (pending.rows[0].count >= 20) throw new Error("Render queue capacity reached");
       const revision = await client.query<{ id: string }>(
         `insert into campaign_revisions (campaign_id, content_fragment_path, content_revision, content_hash, source, content_snapshot)

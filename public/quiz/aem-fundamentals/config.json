@@ -1,0 +1,87 @@
+{
+  "title": "AEM Fundamentals Quiz",
+  "description": "Test what you know about authoring, reusable content, and headless delivery.",
+  "subject": "Adobe Experience Manager",
+  "questions": [
+    {
+      "id": "authoring",
+      "topic": "Authoring",
+      "sceneTitle": "The publishing workflow",
+      "prompt": "Where do content editors usually make changes before a page goes live?",
+      "options": ["Publish", "Author", "Dispatcher", "CDN"],
+      "answer": 1,
+      "explanation": "Editors create and update pages on Author. Publishing makes those changes available to the intended audience.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/author-publish"
+    },
+    {
+      "id": "content-fragments",
+      "topic": "Content Fragments",
+      "sceneTitle": "One story, many channels",
+      "prompt": "A web page and a mobile app need to reuse the same headline and summary. What should the team author?",
+      "options": [
+        "A Dispatcher farm",
+        "An editable page template",
+        "A Content Fragment",
+        "A client library"
+      ],
+      "answer": 2,
+      "explanation": "A Content Fragment holds page-independent content that different channels can present in their own layouts.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/authoring/fragments/content-fragments"
+    },
+    {
+      "id": "content-models",
+      "topic": "Content models",
+      "sceneTitle": "Design the fields",
+      "prompt": "What defines the fields and data types available when an editor creates a Content Fragment?",
+      "options": [
+        "A Content Fragment Model",
+        "An Experience Fragment variation",
+        "A page policy",
+        "A Dispatcher cache rule"
+      ],
+      "answer": 0,
+      "explanation": "A Content Fragment Model defines the structure and field types for fragments created from that model.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/administering/content-fragments/content-fragment-models"
+    },
+    {
+      "id": "experience-fragments",
+      "topic": "Experience Fragments",
+      "sceneTitle": "Reuse the whole block",
+      "prompt": "A campaign banner needs to reuse its text, image, button, and layout across several AEM pages. What fits best?",
+      "options": [
+        "A Content Fragment Model",
+        "A persisted GraphQL query",
+        "An asset rendition",
+        "An Experience Fragment"
+      ],
+      "answer": 3,
+      "explanation": "An Experience Fragment bundles authored components and their layout into a reusable piece of a page.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-65/content/sites/authoring/authoring/experience-fragments"
+    },
+    {
+      "id": "dispatcher",
+      "topic": "Dispatcher",
+      "sceneTitle": "Deliver published pages",
+      "prompt": "Which AEM layer can serve cached pages and filter requests before they reach Publish?",
+      "options": ["Author", "Dispatcher", "Content Fragment Editor", "Template Editor"],
+      "answer": 1,
+      "explanation": "Dispatcher sits in front of Publish, caches eligible responses, and filters incoming requests.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/deployment/dispatcher"
+    },
+    {
+      "id": "headless-delivery",
+      "topic": "Headless delivery",
+      "sceneTitle": "Query once, call by name",
+      "prompt": "How can an app request a named AEM GraphQL query over GET so its response can be cached?",
+      "options": [
+        "Use an Experience Fragment variation",
+        "Send an ad hoc GraphQL POST",
+        "Execute a persisted GraphQL query",
+        "Open the Content Fragment Editor"
+      ],
+      "answer": 2,
+      "explanation": "AEM stores the query under a name. Clients can execute it with GET, and the response can be cached at Dispatcher and CDN layers.",
+      "source": "https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/headless/graphql-api/persisted-queries"
+    }
+  ]
+}

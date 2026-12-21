@@ -15,8 +15,8 @@ on:
         type: boolean
 
 env:
-  NODE_VERSION: '20.x'
-  WORKING_DIR: remotion-aem-showcase
+  NODE_VERSION: '22.x'
+  WORKING_DIR: .
 
 jobs:
   validate:
@@ -284,10 +284,9 @@ jobs:
           retention-days: 30
 
       - name: Deploy to AEM DAM
-        if: secrets.AEM_BASE_URL != ''
         run: |
           for video in out/*.mp4; do
-            node scripts/upload-to-aem.js "$video" "/content/dam/remotion-showcase/$(basename $video)"
+            node scripts/upload-to-aem.js "$video" "/content/dam/remotion-showcase/${video##*/}"
           done
         working-directory: ${{ env.WORKING_DIR }}
         env:
@@ -298,7 +297,9 @@ jobs:
         if: always()
         run: |
           echo "Deployment completed with status: ${{ job.status }}"
-          echo "Videos rendered: $(ls -la out/*.mp4 2>/dev/null | wc -l)"
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          printf 'Videos rendered: %s\n' "${#videos[@]}"
         working-directory: ${{ env.WORKING_DIR }}
 
   github-release:

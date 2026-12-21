@@ -10,6 +10,7 @@ function Pilot() {
   if (ready) return <App />;
   return <main style={{ padding: 32, fontFamily: "sans-serif" }}>
     <h1>Campaign video pilot</h1>
+    <p><a href="./quiz.html">Play the quiz</a></p>
     <form onSubmit={async event => {
       event.preventDefault();
       try {

@@ -1,0 +1,56 @@
+name: Quiz
+
+on:
+  pull_request:
+    paths: ["public/quiz/**", "src/quiz/**", "web/quiz/**", "web/quiz.html", "scripts/quiz-*", "scripts/render-quiz.mjs", "e2e/**", "Dockerfile.quiz", ".github/workflows/quiz.yml", "package*.json"]
+  push:
+    branches: [main]
+    paths: ["public/quiz/**", "src/quiz/**", "web/quiz/**", "web/quiz.html", "scripts/quiz-*", "scripts/render-quiz.mjs", "e2e/**", "Dockerfile.quiz", ".github/workflows/quiz.yml", "package*.json"]
+
+jobs:
+  test:
+    name: Unit, component, and end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint src/quiz web/quiz scripts/quiz-aem.ts scripts/quiz-narration.ts scripts/quiz-results.ts --ext .ts,.tsx
+      - run: npx vitest run src/quiz web/quiz
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  render:
+    name: Render smoke test (pinned image)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.quiz -t quiz-render .
+      - name: Render 5 seconds of each format
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm -v "$PWD/out:/app/out" quiz-render aem-dev-basics --frames 0-149
+      - name: Check video, audio, and captions tracks
+        run: |
+          for f in out/quiz/*.mp4; do
+            streams=$(docker run --rm --entrypoint ffprobe -v "$PWD/out:/app/out" quiz-render \
+              -v error -show_entries stream=codec_type -of default=nw=1:nk=1 "/app/$f" | sort | tr '\n' ' ')
+            echo "$f: $streams"
+            [ "$streams" = "audio subtitle video " ] || { echo "missing a track"; exit 1; }
+          done
+          ls out/quiz/*.vtt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiz-render-smoke
+          path: out/quiz/
+          retention-days: 7

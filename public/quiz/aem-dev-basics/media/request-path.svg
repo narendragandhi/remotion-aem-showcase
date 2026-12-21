@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" font-family="Inter, -apple-system, 'Segoe UI', sans-serif">
+  <title>Request path: Visitor, then CDN, then an unlabeled layer, then AEM Publish</title>
+  <rect width="880" height="240" fill="#fffcf7"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64596c"/>
+    </marker>
+  </defs>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="24" y="80" width="160" height="80" rx="14" fill="#eee6f2" stroke="#46276c" stroke-width="2"/>
+    <text x="104" y="128" fill="#241932">Visitor</text>
+    <rect x="252" y="80" width="160" height="80" rx="14" fill="#eee6f2" stroke="#46276c" stroke-width="2"/>
+    <text x="332" y="128" fill="#241932">CDN</text>
+    <rect x="480" y="80" width="160" height="80" rx="14" fill="#fff1e8" stroke="#bd5a2c" stroke-width="3" stroke-dasharray="10 7"/>
+    <text x="560" y="134" fill="#bd5a2c" font-size="40">?</text>
+    <rect x="708" y="80" width="150" height="80" rx="14" fill="#46276c"/>
+    <text x="783" y="128" fill="#ffffff">AEM Publish</text>
+  </g>
+  <g stroke="#64596c" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="188" y1="120" x2="246" y2="120"/>
+    <line x1="416" y1="120" x2="474" y2="120"/>
+    <line x1="644" y1="120" x2="702" y2="120"/>
+  </g>
+  <text x="440" y="206" text-anchor="middle" font-size="17" fill="#64596c">AEM as a Cloud Service: request path to the Publish tier</text>
+</svg>

@@ -355,11 +355,16 @@ export default function App() {
           </p>
         </div>
         <a
+          href="./quiz.html"
+          style={{ marginLeft: "auto", color: "#d2e2ff", fontSize: "0.8125rem" }}
+        >
+          Quiz
+        </a>
+        <a
           href="https://github.com/narendragandhi/remotion-aem-showcase"
           target="_blank"
           rel="noopener noreferrer"
           style={{
-            marginLeft: "auto",
             fontSize: "0.8125rem",
             color: "#555",
             textDecoration: "none"

@@ -57,6 +57,29 @@ npm run type-check
 npm run render:all
 ```
 
+Open [the quizzes](http://localhost:5173/quiz.html) after starting the web showcase, or choose **Quiz** from the studio header. Five are included: AEM Fundamentals, AEM Forms (also in Spanish and French), and AEM Developer Basics, which shows every question type. Link to one directly with `quiz.html?quiz=<id>`.
+
+Each quiz lives in `public/quiz/<id>/config.json` and is listed in [`public/quiz/index.json`](public/quiz/index.json). A config has a `title`, optional `description`, `subject`, and `locale` (`en`, `es`, or `fr`; default `en`), and ordered `questions`. Every question needs a unique `id` (lowercase letters, digits, hyphens), a `topic`, a `prompt`, and an `explanation`. `sceneTitle`, an HTTP(S) `source`, an `image` (`{ "src", "alt" }`, a path inside the quiz folder or an https URL), and `code` (`{ "language", "content" }`) are optional. The `type` sets the answer format:
+
+| `type` | `answer` |
+|---|---|
+| `single` (default) | zero-based index into two to six distinct `options` |
+| `multiple` | array of indexes into `options`; learners must pick exactly those |
+| `true-false` | `true` or `false` (no `options`) |
+| `text` | array of accepted answers, matched ignoring case, spacing, and trailing punctuation |
+
+See [`public/quiz/aem-dev-basics/config.json`](public/quiz/aem-dev-basics/config.json) for one of each. `npm test` validates every listed quiz. All UI text, narration wording, and video captions per language live in [`src/quiz/i18n.ts`](src/quiz/i18n.ts). The Spanish and French quizzes are machine translations awaiting native review.
+
+Turn on **Voiceover** to hear the narration, recorded with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) voices `af_heart` (English), `ef_dora` (Spanish), and `ff_siwis` (French). A clip plays only if its transcript matches the current text. `npm run quiz:narration -- <id>` reports missing and stale clips; `--generate` synthesizes them. This needs `pip install kokoro-onnx soundfile`, `ffmpeg`, and `KOKORO_MODEL`/`KOKORO_VOICES` (plus `KOKORO_PYTHON` for a venv). `--backend say` uses a macOS voice for drafts.
+
+Finished attempts are re-graded on the server and saved anonymously to a local DuckDB file, `data/quiz-results.duckdb` (`QUIZ_RESULTS_DB` overrides it), when you run `npm run dev:web`, `npm run preview:web`, or the Node server. The results page then shows how often others got each missed question right. `npm run quiz:results -- [<id>]` reports attempts and the hardest questions; `--sql "…"` runs read-only SQL. A static host such as Vercel has no results API, so the quiz there works without saving.
+
+To author quizzes in AEM, run `npm run quiz:aem -- setup` once. It creates the Quiz and Quiz Question Content Fragment models under `/conf/aem-quiz`, the `/content/dam/aem-quiz` folder, a GraphQL endpoint, and the persisted query `aem-quiz/quiz-by-path`. Author a quiz fragment at `/content/dam/aem-quiz/<id>/quiz` that references question fragments, listing correct answers by their option text. `npm run quiz:aem -- pull <id>` then writes `public/quiz/<id>/config.json`, copies images from the DAM, and adds the quiz to the index. `push <id>` seeds AEM from a local quiz. The scripts use `AEM_BASE_URL` (default `http://localhost:4502`, with the SDK's `admin:admin`) and `AEM_TOKEN` or `AEM_USER`/`AEM_PASSWORD` elsewhere.
+
+To turn a quiz into a narrated video, run `npm run render:quiz -- <id>` to write `out/quiz/<id>-16x9.mp4`, `-9x16.mp4`, and `-1x1.mp4`. Add formats after the ID to render only those; formats are defined in [`src/quiz/formats.json`](src/quiz/formats.json). Each step lasts as long as its current narration clip, plus time to read any code or image. Each MP4 carries a captions track built from the narration transcripts, also written as a `.vtt` beside it. Fonts (Inter, Source Serif 4) come from npm, so renders look the same on every machine; [`Dockerfile.quiz`](Dockerfile.quiz) pins the rest of the environment (`docker run --rm -v "$PWD/out:/app/out" quiz-render <id>`). `--frames 0-149` renders a short excerpt. `QUIZ_RENDER_CONCURRENCY=2` helps if the browser crashes mid-render. `npm run quiz:studio` previews the compositions, and `--props='{"quizId":"aem-forms"}'` picks the quiz.
+
+`npm run test:e2e:quiz` runs the Playwright tests (every question type, saved results, translations, and an axe WCAG 2.2 AA check) against your installed Chrome. The [Quiz workflow](.github/workflows/quiz.yml) runs them in CI with a render smoke test in the pinned image.
+
 ### Optional local provenance database
 
 Start PostgreSQL 16 with Docker and apply the provenance schema:

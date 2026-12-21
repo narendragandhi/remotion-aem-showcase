@@ -22,7 +22,7 @@ instance once credentials are configured (see `.env.example`).
 | Token manager (IMS/JWT) | ✅ | Node-only; not in browser bundle |
 | In-memory response cache | ✅ | Node-only; not in browser bundle |
 | Telemetry (console + webhook) | ✅ | Disabled by default (`TELEMETRY_ENABLED=true`) |
-| CI pipeline | ✅ | Validate → smoke → E2E → deploy |
+| CI pipeline | ⏳ | Validate → smoke → E2E → deploy; every step passes locally, waiting on the first green GitHub run |
 
 ---
 
