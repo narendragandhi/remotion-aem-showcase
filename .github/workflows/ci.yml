@@ -233,9 +233,12 @@ jobs:
     name: Deploy to AEM
     runs-on: ubuntu-latest
     needs: [smoke-test, e2e-render]
+    # Only runs when AEM credentials are configured (same gate as verify-aem).
     if: |
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_aem == 'true')
+      vars.AEM_BASE_URL != '' && (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_aem == 'true')
+      )
     environment: production
 
     steps:
